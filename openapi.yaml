@@ -1,0 +1,78 @@
+openapi: 3.0.1
+info:
+  title: MusicGen 音乐生成
+  version: v1
+  description: 输入文本描述，生成对应音乐（旋律）
+servers:
+  - url: https://api.replicate.com
+paths:
+  /v1/predictions:
+    post:
+      summary: 创建音乐生成请求
+      description: 根据文本描述生成对应音乐
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                version:
+                  type: string
+                  example: eab30625b825f1056e0c9526a2ab1ed5d4ca72e04a24a8755e07e92bcf787a7a
+                input:
+                  type: object
+                  properties:
+                    prompt:
+                      type: string
+                      example: A calm piano melody
+                    duration:
+                      type: integer
+                      example: 10
+                    audio_format:
+                      type: string
+                      example: wav
+              required:
+                - version
+                - input
+      responses:
+        '201':
+          description: 预测请求已创建
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+                  output:
+                    type: array
+                    items:
+                      type: string
+  /v1/predictions/{id}:
+    get:
+      summary: 查询预测结果
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 预测结果
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+                  output:
+                    type: array
+                    items:
+                      type: string
